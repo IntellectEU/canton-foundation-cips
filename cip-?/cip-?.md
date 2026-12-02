@@ -99,12 +99,15 @@ The following actions that require a vote are added to the Daml model and the SV
 
 - Add (onboard) an SV Rights Owner
   - `DsoRules_AddSvRightsOwner`
-- Update an SV Rights Owner's reward weight or change its hosting SV Node
+- Update an SV Rights Owner's weights, escrowed weights, party or SV Node assignments
   - `DsoRules_UpdateSvRightsOwnerInfo`
 - Remove (offboard) an SV Rights Owner
   - `DsoRules_RemoveSvRightsOwner`
 - Migrate the network to on-ledger SV Rights Owners (once)
   - `DsoRules_MigrateToOnLedgerSvRightsOwners`
+
+The SV Rights Owner's party can, without a vote, set the beneficiaries of its assignments (`DsoRules_UpdateSvRightsOwnerBeneficiaries`)
+and move the SV Rights Owner to a new party, e.g. after a key change (`DsoRules_UpdateSvRightsOwnerParty`).
 
 #### Coupon Creation
 SV Reward Coupons continue to be created by each SV Node, now for the SV Rights Owner assignments on that SV Node.
@@ -136,7 +139,7 @@ The migration will affect some technical on-ledger contracts, see [Backwards Com
 
 All participants that will become SV Rights Owners will need to determine their Party that will be associated with on-ledger SV Rights Owner.
 A proposed mapping based on the `approved-sv-id-values.yaml` to SV Rights Owner model will be prepared and sent for review.
-As of this CIP this Party will be only responsible for beneficiary management.
+As of this CIP this Party will be only responsible for beneficiary management and for moving the SV Rights Owner to a new party.
 
 Other than software update, the migration does not require action to preserve existing reward-minting operations.
 Migration preserves continuity of SV rewards.
