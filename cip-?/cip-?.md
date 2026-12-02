@@ -18,7 +18,7 @@
 
 ## Abstract
 
-Multiple Super Validator Rights Owners currently may host their weights on a single Super Validator Node.
+Multiple Super Validator Rights Owners currently may host their weights on a single Super Validator Node, and one SV Rights Owner may have its weight split across several SV Nodes.
 The weights of these SV Rights Owners are combined and represented on-ledger under the name of the SV Node Operator.
 
 The management of SV Rights Owners, along with their weights and beneficiaries, happens off-ledger
@@ -54,11 +54,11 @@ Crucially, SV Rights Owners, escrowed weights and beneficiaries are not represen
 
 This CIP introduces the following changes:
 
-- A Daml ledger data model including `SvRightsOwner` and `SvRightsOwnerInfo`, which store Rights Owner's reward weights.
+- A Daml ledger data model including `SvRightsOwner` and `SvRightsOwnerInfo`, which store an SV Rights Owner's reward weight on each of its SV Nodes (`SvNodeAssignment`).
 - Elimination of the off-ledger weight configuration for the purpose of SV rewards.
 - SV Rights Owner onboarding, offboarding, and weight updates via on-ledger governance votes.
 - The weights of any SV Rights Owners can be updated independently and in parallel.
-- SV Rights Owner can be assigned to several SV Node Operators and an SV Rights Owner’s reward coupons for a round can be issued only by its configured SV Node Operators.
+- An SV Rights Owner can be assigned to several SV Nodes, with at most one assignment per SV Node, and the reward coupons of an assignment can be issued only by its SV Node.
 - SV Rights Owner is managed by a single Party. Each of its Node assignments and beneficiaries can have different Parties provided for their rewards.
 - The SV Node Operator now will issue coupons to all recipients according to the on-ledger beneficiary configuration.
 - SV Rights Owners will be able to manage their own beneficiaries without requiring approvals, actions by SV node operators, or votes from other SVs.
@@ -68,12 +68,13 @@ This CIP introduces the following changes:
 
 ### 2. Implementation Mechanics
 #### Introduction
-With this CIP, an SV Rights Owner is represented on the ledger along with its reward weight, escrowed weights and beneficiaries.
+With this CIP, an SV Rights Owner is represented on the ledger with one assignment per SV Node that creates its coupons.
+Each assignment holds the reward weight on that SV Node, its escrowed weights and its beneficiaries.
 In addition, we store the proportion of rewards each beneficiary should receive.
 To change the reward weight of an SV Rights Owner, an SV vote is required.
 SV Rights Owners can change their beneficiary configuration at will.
 
-This completely replaces the `approved-sv-id-values.yaml` off-ledger configuration.
+This replaces the weights and beneficiaries in the `approved-sv-id-values.yaml` off-ledger configuration.
 
 If a node operator is itself an SV Rights Owner, it will also be represented as an SV Rights Owner with its own nodes assigned.
 Its weight will be managed in the exact same way as all other SV Rights Owners.
