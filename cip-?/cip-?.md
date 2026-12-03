@@ -9,6 +9,7 @@
     Daniel Oliveira
     Przemysław Pawelec
     Jose Velasco
+  Discussions-To: https://lists.sync.global/g/cip-discuss/topic/121966699
   Status: Draft
   Type: Standards Track
   Created: 2026-09-30
