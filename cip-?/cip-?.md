@@ -267,29 +267,23 @@ it makes votes harder to reason about and is less aligned with the existing conv
 
 ## Backwards compatibility
 
-All provided software and operations will be fully backwards compatible before and after migration.
+The software that implements this CIP works both before and after the migration.
 Third-party ledger observability tools might require an update to reflect changes in the underlying Daml code.
 
 The implementation affects the existing system only after a migration is voted on and executed.
 
 ### Data model
 
-The `SvInfo.svRewardWeight` field is deprecated. The migration sets it to 0 for every SV Node, in the same transaction that creates the SV Rights Owners, and it is required to be 0 afterward.
-It is being replaced with `SvNodeAssignment.rewardWeight`, which will be part of `SvRightsOwnerInfo`.
-Multiple weights can exist for a single Rights Owner, one per node assignment.
+After the migration:
 
-The choice `DsoRules_UpdateSvRewardWeight` is replaced by `DsoRules_UpdateSvRightsOwnerInfo`.
-After the migration, the old choice will be refused.
+- `SvInfo.svRewardWeight` is deprecated. The migration sets it to 0 for every SV Node, in the same transaction that creates the SV Rights Owners, and it is required to be 0 afterward.
+  Reward weights are in `SvNodeAssignment.rewardWeight`, one per SV Node assignment.
+- `DsoRules_UpdateSvRewardWeight` is refused; `DsoRules_UpdateSvRightsOwnerInfo` replaces it.
+  References in CIP-0111 to "Update SV Reward Weight" mean `DsoRules_UpdateSvRightsOwnerInfo`.
+- SV onboarding with a non-zero `svRewardWeight` is refused (`DsoRules_AddSv`).
+- `SvRewardCoupon` gets an optional `svRightsOwnerName` field, set on the coupons created after the migration.
 
-In addition, the `svRewardWeight` parameter is deprecated in the following choices:
-- `DsoRules_AddSv`
-- `DsoRules_ConfirmSvOnboarding`
-
-This parameter will be required to be 0. An error message will instruct to set reward weights using new choices.
-
-As a consequence, references in CIP-0111 to `Update Sv Reward Weight` should be understood as updates to `SvRightsOwnerInfo` after the migration defined in this proposal is complete.
-
-Moreover, the existing SV onboarding flow will be affected by migration. Any onboarding with a nonzero `SvInfo.svRewardWeight` will be rejected.
+The full Daml diff, with the deprecation comments in the code: https://github.com/canton-network/splice-on-ledger-sv-weights/pull/91
 
 ### Rewards
 The introduction of `SvRightsOwner` preserves the existing reward system. However, the Daml reward-creation choice is changing:
