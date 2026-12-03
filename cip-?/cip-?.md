@@ -154,7 +154,7 @@ Offboarding only the SV Node does not remove the SV Rights Owner assignments on 
 
 The current escrowed rewards system, which uses a ghost-party setup configured off-ledger, will be replaced with explicit escrowed weights tracking under SV Rights Owner.
 An SV Rights Owner can have multiple escrowed weights per SV Node assignment.
-Escrowed weights will be used to create unclaimed rewards in a manner that aligns with the logic of the current ghost-party setup.
+Each escrowed weight goes to an escrow beneficiary, today's ghost party, whose coupons are not minted and expire into the unclaimed rewards pool, as today.
 
 All changes to escrowed weights, including milestones, fulfillment, etc., will require a voted change to SV Rights Owner structure.
 
